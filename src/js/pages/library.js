@@ -7,6 +7,10 @@ import '../../css/pages/library.css';
 import { renderHeader } from '../components/Header.js';
 import { renderFooter } from '../components/Footer.js';
 
+import { getLibrary, removeGameFromLibrary, updateGameStatus } from '../utils/storage.js';
+
+import { renderGameCard } from '../components/GameCard.js';
+
 const app = document.querySelector('#app');
 
 app.innerHTML = `
@@ -30,3 +34,66 @@ app.innerHTML = `
 
   ${renderFooter()}
 `;
+
+function renderLibrary() {
+  const libraryGames = document.querySelector('#library-games');
+  const games = getLibrary();
+
+  if (games.length === 0) {
+    libraryGames.innerHTML = '<p>Your library is empty. Explore games and add some!</p>';
+    return;
+  }
+
+  libraryGames.innerHTML = games
+    .map(
+      (game) => `
+        <div class="library-game">
+          ${renderGameCard(game)}
+
+          <div class="library-game-controls">
+            <label for="status-${game.id}">Status:</label>
+
+            <select id="status-${game.id}" class="library-status status-${game.status.toLowerCase()}">
+              <option value="Playing" ${game.status === 'Playing' ? 'selected' : ''}>Playing</option>
+              <option value="Completed" ${game.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option value="Planned" ${game.status === 'Planned' ? 'selected' : ''}>Planned</option>
+            </select>
+
+            <button
+              class="btn btn-secondary remove-game"
+              data-game-id="${game.id}"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      `,
+    )
+    .join('');
+}
+
+renderLibrary();
+
+document.querySelector('#library-games').addEventListener('change', (event) => {
+  if (event.target.classList.contains('library-status')) {
+    const gameId = event.target.id.replace('status-', '');
+    const newStatus = event.target.value;
+
+    updateGameStatus(gameId, newStatus);
+
+    event.target.classList.remove('status-planned', 'status-playing', 'status-completed');
+
+    event.target.classList.add(`status-${newStatus.toLowerCase()}`);
+  }
+});
+
+document.querySelector('#library-games').addEventListener('click', (event) => {
+  const removeButton = event.target.closest('.remove-game');
+
+  if (!removeButton) {
+    return;
+  }
+
+  removeGameFromLibrary(removeButton.dataset.gameId);
+  renderLibrary();
+});

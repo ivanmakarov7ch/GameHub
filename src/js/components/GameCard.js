@@ -52,15 +52,16 @@ export function renderGameCard(game) {
             <span class="game-rating">
               ★ ${rating ?? 'N/A'}
             </span>
-
-            <span class="game-release">
-              ${escapeHTML(released || 'Release date unknown')}
-            </span>
           </div>
 
           <div class="game-card-genres">
             ${genreLabels}
+            
+            <span class="game-release">
+              Release date: ${escapeHTML(released || 'Unknown')}
+            </span>
           </div>
+          
         </div>
       </a>
     </article>
