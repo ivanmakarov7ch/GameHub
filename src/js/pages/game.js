@@ -7,7 +7,8 @@ import '../../css/pages/game.css';
 import { renderHeader } from '../components/Header.js';
 import { renderFooter } from '../components/Footer.js';
 import { getGameDetails } from '../api/rawg.js';
-import { addGameToLibrary, getLibrary } from '../utils/storage.js';
+
+import { addGameToLibrary, getLibrary, addGameToWishlist, getWishlist } from '../utils/storage.js';
 
 const app = document.querySelector('#app');
 
@@ -99,6 +100,17 @@ async function loadGameDetails() {
       : 'Add to My Library'
   }
 </button>
+<button
+  class="btn btn-secondary"
+  id="add-to-wishlist-btn"
+  ${getWishlist().some((item) => String(item.id) === String(game.id)) ? 'disabled' : ''}
+>
+  ${
+    getWishlist().some((item) => String(item.id) === String(game.id))
+      ? 'Already in Wishlist'
+      : 'Add to Wishlist'
+  }
+</button>
           </div>
         </div>
 
@@ -128,6 +140,14 @@ async function loadGameDetails() {
 
       addButton.textContent = 'Added to My Library';
       addButton.disabled = true;
+    });
+    const wishlistButton = document.querySelector('#add-to-wishlist-btn');
+
+    wishlistButton.addEventListener('click', () => {
+      addGameToWishlist(game);
+
+      wishlistButton.textContent = 'Added to Wishlist';
+      wishlistButton.disabled = true;
     });
   } catch (error) {
     console.error('Unable to load game details:', error);

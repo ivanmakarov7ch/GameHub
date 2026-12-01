@@ -72,31 +72,3 @@ main {
   color: var(--color-text-muted);
   text-align: center;
 }
-
-.library-status.status-planned {
-  background-color: #9a5b12;
-  border-color: #f59e0b;
-  color: #fff;
-}
-
-.library-status.status-playing {
-  background-color: #1e40af;
-  border-color: #3b82f6;
-  color: #fff;
-}
-
-.library-status.status-completed {
-  background-color: #166534;
-  border-color: #22c55e;
-  color: #fff;
-}
-
-.library-game-controls .remove-game {
-  background-color: #b91c1c;
-  border-color: #ef4444;
-  color: #fff;
-}
-
-.library-game-controls .remove-game:hover {
-  background-color: #991b1b;
-}

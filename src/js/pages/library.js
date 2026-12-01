@@ -7,7 +7,13 @@ import '../../css/pages/library.css';
 import { renderHeader } from '../components/Header.js';
 import { renderFooter } from '../components/Footer.js';
 
-import { getLibrary, removeGameFromLibrary, updateGameStatus } from '../utils/storage.js';
+import {
+  getLibrary,
+  removeGameFromLibrary,
+  updateGameStatus,
+  getWishlist,
+  removeGameFromWishlist,
+} from '../utils/storage.js';
 
 import { renderGameCard } from '../components/GameCard.js';
 
@@ -26,8 +32,20 @@ app.innerHTML = `
         </p>
 
         <div class="game-grid" id="library-games">
-          <p>Your saved games will appear here.</p>
-        </div>
+  <p>Your saved games will appear here.</p>
+</div>
+
+<section class="wishlist-section">
+  <h2 class="section-title">My Wishlist</h2>
+
+  <p class="section-description">
+    Keep track of games you want to play in the future.
+  </p>
+
+  <div class="game-grid" id="wishlist-games">
+    <p>Your wishlist is empty.</p>
+  </div>
+</section>
       </section>
     </div>
   </main>
@@ -72,7 +90,37 @@ function renderLibrary() {
     .join('');
 }
 
+function renderWishlist() {
+  const wishlistGames = document.querySelector('#wishlist-games');
+  const games = getWishlist();
+
+  if (games.length === 0) {
+    wishlistGames.innerHTML = '<p>Your wishlist is empty. Add games from Explore!</p>';
+    return;
+  }
+
+  wishlistGames.innerHTML = games
+    .map(
+      (game) => `
+        <div class="library-game">
+          ${renderGameCard(game)}
+
+          <div class="library-game-controls">
+            <button
+              class="btn btn-secondary remove-wishlist"
+              data-game-id="${game.id}"
+            >
+              Remove from Wishlist
+            </button>
+          </div>
+        </div>
+      `,
+    )
+    .join('');
+}
+
 renderLibrary();
+renderWishlist();
 
 document.querySelector('#library-games').addEventListener('change', (event) => {
   if (event.target.classList.contains('library-status')) {
@@ -96,4 +144,15 @@ document.querySelector('#library-games').addEventListener('click', (event) => {
 
   removeGameFromLibrary(removeButton.dataset.gameId);
   renderLibrary();
+});
+
+document.querySelector('#wishlist-games').addEventListener('click', (event) => {
+  const removeButton = event.target.closest('.remove-wishlist');
+
+  if (!removeButton) {
+    return;
+  }
+
+  removeGameFromWishlist(removeButton.dataset.gameId);
+  renderWishlist();
 });

@@ -70,3 +70,56 @@ export function updateGameStatus(gameId, status) {
 
   return library;
 }
+
+const WISHLIST_KEY = 'gamehub-wishlist';
+
+export function getWishlist() {
+  try {
+    const wishlist = localStorage.getItem(WISHLIST_KEY);
+    return wishlist ? JSON.parse(wishlist) : [];
+  } catch (error) {
+    console.error('Unable to load wishlist:', error);
+    return [];
+  }
+}
+
+export function saveWishlist(wishlist) {
+  try {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+  } catch (error) {
+    console.error('Unable to save wishlist:', error);
+  }
+}
+
+export function addGameToWishlist(game) {
+  const wishlist = getWishlist();
+
+  const alreadyExists = wishlist.some((item) => String(item.id) === String(game.id));
+
+  if (alreadyExists) {
+    return wishlist;
+  }
+
+  wishlist.push({
+    id: game.id,
+    title: game.name ?? game.title ?? '',
+    image: game.background_image ?? game.image ?? '',
+    released: game.released ?? '',
+    rating: game.rating ?? null,
+    genres: (game.genres ?? [])
+      .map((genre) => (typeof genre === 'string' ? genre : genre.name))
+      .filter(Boolean),
+  });
+
+  saveWishlist(wishlist);
+  return wishlist;
+}
+
+export function removeGameFromWishlist(gameId) {
+  const wishlist = getWishlist();
+
+  const updatedWishlist = wishlist.filter((game) => String(game.id) !== String(gameId));
+
+  saveWishlist(updatedWishlist);
+  return updatedWishlist;
+}
