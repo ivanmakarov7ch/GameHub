@@ -29,10 +29,53 @@ export function renderHeader(activePage = 'home') {
           Game<span>Hub</span>
         </a>
 
-        <nav class="main-navigation" aria-label="Main navigation">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav
+          class="main-navigation"
+          id="main-navigation"
+          aria-label="Main navigation"
+        >
           ${navigation}
         </nav>
       </div>
     </header>
   `;
 }
+
+document.addEventListener('click', (event) => {
+  const menuButton = event.target.closest('.menu-toggle');
+
+  if (menuButton) {
+    const navigation = document.querySelector('#main-navigation');
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+
+    menuButton.setAttribute('aria-expanded', String(!isExpanded));
+    menuButton.setAttribute(
+      'aria-label',
+      isExpanded ? 'Open navigation menu' : 'Close navigation menu',
+    );
+
+    navigation.classList.toggle('is-open', !isExpanded);
+    return;
+  }
+
+  if (event.target.closest('.nav-link')) {
+    const navigation = document.querySelector('#main-navigation');
+    const menuButton = document.querySelector('.menu-toggle');
+
+    navigation?.classList.remove('is-open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-label', 'Open navigation menu');
+  }
+});

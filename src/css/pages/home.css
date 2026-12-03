@@ -45,3 +45,43 @@
     padding-block: 48px;
   }
 }
+
+/* ========================================
+   Top 10 Games
+======================================== */
+
+.top-games-section {
+  padding-block: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+#top-games {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.top-games-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  #top-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+  #top-games {
+    grid-template-columns: 1fr;
+  }
+
+  .top-games-section {
+    padding-block: 32px;
+  }
+}

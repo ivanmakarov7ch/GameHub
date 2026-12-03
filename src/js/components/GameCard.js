@@ -12,7 +12,7 @@ function escapeHTML(value) {
   });
 }
 
-export function renderGameCard(game) {
+export function renderGameCard(game, rank = null) {
   const { id, title, image, rating, released, genres = [] } = game;
 
   const safeTitle = escapeHTML(title);
@@ -42,7 +42,9 @@ export function renderGameCard(game) {
 
   return `
     <article class="card game-card">
-      <a href="/game.html?id=${encodeURIComponent(id)}">
+  ${rank ? `<span class="game-card-rank">#${rank}</span>` : ''}
+
+  <a href="/game.html?id=${encodeURIComponent(id)}">
         ${imageMarkup}
 
         <div class="card-content">

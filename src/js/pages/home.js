@@ -7,7 +7,7 @@ import '../../css/pages/home.css';
 import { renderGameCard } from '../components/GameCard.js';
 import { renderHeader } from '../components/Header.js';
 import { renderFooter } from '../components/Footer.js';
-import { getPopularGames } from '../api/rawg.js';
+import { getFeaturedGames, getTopRatedGames } from '../api/rawg.js';
 
 const app = document.querySelector('#app');
 
@@ -40,6 +40,24 @@ app.innerHTML = `
           <p>Loading games...</p>
         </div>
       </section>
+
+      <section class="top-games-section">
+        <h2 class="section-title">Top 10 Games of All Time</h2>
+
+        <p class="section-description">
+          Explore some of the highest-rated games on RAWG.
+        </p>
+
+        <div class="game-grid" id="top-games">
+          <p>Loading top games...</p>
+        </div>
+
+        <div class="top-games-action">
+          <a href="/top-games.html" class="btn btn-primary">
+            See Top 100 Games
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -51,7 +69,7 @@ async function loadFeaturedGames() {
   const featuredGames = document.querySelector('#featured-games');
 
   try {
-    const games = await getPopularGames(8);
+    const games = await getFeaturedGames(8);
 
     if (games.length === 0) {
       featuredGames.innerHTML = '<p>No games found.</p>';
@@ -67,3 +85,26 @@ async function loadFeaturedGames() {
 }
 
 loadFeaturedGames();
+
+async function loadTopGames() {
+  const topGames = document.querySelector('#top-games');
+
+  try {
+    const games = await getTopRatedGames(10);
+
+    if (games.length === 0) {
+      topGames.innerHTML = '<p>No top games found.</p>';
+      return;
+    }
+
+    topGames.innerHTML = games
+  .map((game, index) => renderGameCard(game, index + 1))
+  .join('');
+  } catch (error) {
+    console.error('Unable to load top games:', error);
+
+    topGames.innerHTML = '<p>We could not load top games right now. Please try again later.</p>';
+  }
+}
+
+loadTopGames();
