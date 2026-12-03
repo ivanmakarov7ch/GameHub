@@ -192,6 +192,62 @@ export async function getTopRatedGames(pageSize = 10) {
     .slice(0, pageSize);
 }
 
+// GET TOP 100 HIGHEST-RATED GAMES
+export async function getTop100Games() {
+  const apiKey = import.meta.env.VITE_RAWG_API_KEY;
+
+  if (!apiKey) {
+    throw new Error('RAWG API key is missing. Check your .env file.');
+  }
+
+  const games = [];
+  const addedGameIds = new Set();
+
+  let page = 1;
+
+  while (games.length < 100) {
+    const params = new URLSearchParams({
+      key: apiKey,
+      page_size: '40',
+      page: String(page),
+      ordering: '-rating',
+    });
+
+    const response = await fetch(`${RAWG_API_URL}/games?${params.toString()}`);
+
+    if (!response.ok) {
+      throw new Error(`RAWG API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    const suitableGames = (data.results ?? [])
+      .filter(isAppropriateGame)
+      .filter((game) => !addedGameIds.has(game.id));
+
+    suitableGames.forEach((game) => {
+      addedGameIds.add(game.id);
+
+      games.push({
+        id: game.id,
+        title: game.name,
+        image: game.background_image,
+        rating: game.rating,
+        released: game.released,
+        genres: (game.genres ?? []).map((genre) => genre.name),
+      });
+    });
+
+    if (!data.next || data.results.length === 0) {
+      break;
+    }
+
+    page++;
+  }
+
+  return games.slice(0, 100);
+}
+
 // Explore Page
 export async function searchGames(query, page = 1, pageSize = 20) {
   const apiKey = import.meta.env.VITE_RAWG_API_KEY;

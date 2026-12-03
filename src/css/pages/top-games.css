@@ -1,0 +1,39 @@
+/* ========================================
+   GameHub - Top 100 Games
+======================================== */
+
+.top-100-section {
+  padding: 2rem 0 4rem;
+}
+
+#top-100-count {
+  margin-bottom: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Games Grid */
+
+#top-100-games {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 2rem;
+}
+
+/* Tablets */
+
+@media (max-width: 900px) {
+  #top-100-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile Phones */
+
+@media (max-width: 480px) {
+  #top-100-games {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

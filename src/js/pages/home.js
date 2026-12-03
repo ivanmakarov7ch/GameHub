@@ -97,9 +97,7 @@ async function loadTopGames() {
       return;
     }
 
-    topGames.innerHTML = games
-  .map((game, index) => renderGameCard(game, index + 1))
-  .join('');
+    topGames.innerHTML = games.map((game, index) => renderGameCard(game, index + 1)).join('');
   } catch (error) {
     console.error('Unable to load top games:', error);
 
