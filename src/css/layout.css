@@ -72,3 +72,11 @@ main {
   color: var(--color-text-muted);
   text-align: center;
 }
+
+/* Anchor Navigation Offset */
+
+section[id],
+h1[id],
+h2[id] {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}

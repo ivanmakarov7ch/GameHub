@@ -11,77 +11,6 @@ function isAppropriateGame(game) {
   return !blockedTerms.test(`${title} ${tags}`);
 }
 
-// GET API AFTER FILTER!
-export async function getPopularGames(pageSize = 8) {
-  const apiKey = import.meta.env.VITE_RAWG_API_KEY;
-
-  if (!apiKey) {
-    throw new Error('RAWG API key is missing. Check your .env file.');
-  }
-
-  const params = new URLSearchParams({
-    key: apiKey,
-    page_size: String(pageSize * 2),
-    ordering: '-rating',
-  });
-
-  const response = await fetch(`${RAWG_API_URL}/games?${params.toString()}`);
-
-  if (!response.ok) {
-    throw new Error(`RAWG API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  return (data.results ?? [])
-    .filter(isAppropriateGame)
-    .map((game) => ({
-      id: game.id,
-      title: game.name,
-      image: game.background_image,
-      rating: game.rating,
-      released: game.released,
-      genres: (game.genres ?? []).map((genre) => genre.name),
-    }))
-    .slice(0, pageSize);
-}
-
-// GET RECENTLY RELEASED GAMES
-export async function getRecentlyReleasedGames(pageSize = 8) {
-  const apiKey = import.meta.env.VITE_RAWG_API_KEY;
-
-  if (!apiKey) {
-    throw new Error('RAWG API key is missing. Check your .env file.');
-  }
-
-  const params = new URLSearchParams({
-    key: apiKey,
-    page_size: String(pageSize * 2),
-    ordering: '-released',
-    dates: '2025-01-01,2026-12-31',
-  });
-
-  const response = await fetch(`${RAWG_API_URL}/games?${params.toString()}`);
-
-  if (!response.ok) {
-    throw new Error(`RAWG API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  return (data.results ?? [])
-    .filter(isAppropriateGame)
-    .map((game) => ({
-      id: game.id,
-      title: game.name,
-      image: game.background_image,
-      rating: game.rating,
-      released: game.released,
-      genres: (game.genres ?? []).map((genre) => genre.name),
-    }))
-    .slice(0, pageSize);
-}
-
 // GET FEATURED GAMES FROM MAJOR GAMING COMPANIES
 export async function getFeaturedGames(pageSize = 8) {
   const apiKey = import.meta.env.VITE_RAWG_API_KEY;
@@ -250,6 +179,20 @@ export async function getTop100Games() {
 
 // Explore Page
 export async function searchGames(query, page = 1, pageSize = 20) {
+  const searchQuery = String(query ?? '').trim();
+
+  if (!searchQuery) {
+    throw new Error('Please enter a game name to search.');
+  }
+
+  if (!Number.isInteger(page) || page < 1) {
+    throw new Error('Page number must be a positive integer.');
+  }
+
+  if (!Number.isInteger(pageSize) || pageSize < 1) {
+    throw new Error('Page size must be a positive integer.');
+  }
+
   const apiKey = import.meta.env.VITE_RAWG_API_KEY;
 
   if (!apiKey) {
@@ -258,7 +201,7 @@ export async function searchGames(query, page = 1, pageSize = 20) {
 
   const params = new URLSearchParams({
     key: apiKey,
-    search: query,
+    search: searchQuery,
     page_size: String(pageSize),
     page: String(page),
   });
@@ -291,6 +234,12 @@ export async function searchGames(query, page = 1, pageSize = 20) {
 
 // Game Details page
 export async function getGameDetails(id) {
+  const gameId = Number(id);
+
+  if (!Number.isInteger(gameId) || gameId <= 0) {
+    throw new Error('A valid game ID is required.');
+  }
+
   const apiKey = import.meta.env.VITE_RAWG_API_KEY;
 
   if (!apiKey) {
@@ -301,11 +250,11 @@ export async function getGameDetails(id) {
     key: apiKey,
   });
 
-  const response = await fetch(`${RAWG_API_URL}/games/${id}?${params.toString()}`);
+  const response = await fetch(`${RAWG_API_URL}/games/${gameId}?${params.toString()}`);
 
   if (!response.ok) {
     throw new Error(`RAWG API error: ${response.status}`);
   }
 
-  return await response.json();
+  return response.json();
 }

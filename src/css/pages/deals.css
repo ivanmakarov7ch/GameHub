@@ -86,3 +86,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Responsive Deal Prices */
+
+.deal-prices {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+.deal-card {
+  min-width: 0;
+}
+
+.deal-card-title {
+  overflow-wrap: anywhere;
+}

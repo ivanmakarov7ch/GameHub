@@ -15,6 +15,8 @@ function escapeHTML(value) {
 export function renderGameCard(game, rank = null) {
   const { id, title, image, rating, released, genres = [] } = game;
 
+  const safeRank = Number.isInteger(rank) && rank > 0 ? rank : null;
+
   const safeTitle = escapeHTML(title);
   const safeImage =
     typeof image === 'string' && (/^https?:\/\//i.test(image) || image.startsWith('/images/'))
@@ -42,7 +44,7 @@ export function renderGameCard(game, rank = null) {
 
   return `
     <article class="card game-card">
-  ${rank ? `<span class="game-card-rank">#${rank}</span>` : ''}
+  ${safeRank ? `<span class="game-card-rank" aria-label="Rank ${safeRank}">#${safeRank}</span>` : ''}
 
   <a href="/game.html?id=${encodeURIComponent(id)}">
         ${imageMarkup}

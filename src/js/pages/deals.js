@@ -27,7 +27,7 @@ app.innerHTML = `
         <section class="deals-category">
   <h2 class="deals-category-title">PC Game Deals</h2>
 
-  <div class="deals-grid" id="deals-results">
+  <div class="deals-grid" id="giveaways-results" aria-live="polite" aria-busy="true">
     <p>Loading game deals...</p>
   </div>
 </section>
@@ -102,6 +102,8 @@ async function loadGameDeals() {
   } catch (error) {
     console.error('Unable to load game deals:', error);
     dealsResults.innerHTML = '<p>Unable to load game deals. Please try again later.</p>';
+  } finally {
+    dealsResults.setAttribute('aria-busy', 'false');
   }
 }
 
@@ -149,6 +151,8 @@ async function loadGiveaways() {
   } catch (error) {
     console.error('Unable to load giveaways:', error);
     giveawaysResults.innerHTML = '<p>Unable to load giveaways. Please try again later.</p>';
+  } finally {
+    giveawaysResults.setAttribute('aria-busy', 'false');
   }
 }
 

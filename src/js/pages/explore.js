@@ -36,7 +36,7 @@ app.innerHTML = `
 
         <div id="pagination-top"></div>
 
-        <div class="game-grid" id="game-results">
+        <div class="game-grid" id="game-results" aria-live="polite" aria-busy="false">
           <p>Games will appear here.</p>
         </div>
 
@@ -110,6 +110,7 @@ async function loadSearchResults(page = 1) {
 
   gameResults.innerHTML = '<p>Searching games...</p>';
   resultsCount.textContent = '';
+  gameResults.setAttribute('aria-busy', 'true');
   renderPagination();
 
   try {
@@ -133,6 +134,7 @@ async function loadSearchResults(page = 1) {
     resultsCount.textContent = '';
   } finally {
     isSearching = false;
+    gameResults.setAttribute('aria-busy', 'false');
     renderPagination();
   }
 }

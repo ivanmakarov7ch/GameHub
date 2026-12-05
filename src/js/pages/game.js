@@ -34,7 +34,7 @@ app.innerHTML = `
 
   <main>
     <div class="container">
-      <section class="game-details" id="game-details">
+      <section class="game-details" id="game-details" aria-live="polite" aria-busy="true">
         <p>Loading game details...</p>
       </section>
     </div>
@@ -48,6 +48,7 @@ async function loadGameDetails() {
 
   if (!gameId) {
     gameDetails.innerHTML = '<p>No game was selected.</p>';
+    gameDetails.setAttribute('aria-busy', 'false');
     return;
   }
 
@@ -55,6 +56,9 @@ async function loadGameDetails() {
     gameDetails.innerHTML = '<p>Loading game details...</p>';
 
     const game = await getGameDetails(gameId);
+    if (!game || !game.id || !game.name) {
+      throw new Error('Invalid game data received from RAWG.');
+    }
 
     const genres = (game.genres ?? []).map((genre) => genre.name).filter(Boolean);
 
@@ -74,6 +78,8 @@ async function loadGameDetails() {
                   src="${safeImage}"
                   alt="${escapeHTML(game.name)}"
                   class="game-details-image"
+                  loading="lazy"
+                  decoding="async"
                 />`
               : ''
           }
@@ -92,6 +98,7 @@ async function loadGameDetails() {
             <button
   class="btn btn-primary"
   id="add-to-library-btn"
+  aria-live="polite"
   ${getLibrary().some((item) => String(item.id) === String(game.id)) ? 'disabled' : ''}
 >
   ${
@@ -103,6 +110,7 @@ async function loadGameDetails() {
 <button
   class="btn btn-secondary"
   id="add-to-wishlist-btn"
+  aria-live="polite"
   ${getWishlist().some((item) => String(item.id) === String(game.id)) ? 'disabled' : ''}
 >
   ${
@@ -152,7 +160,14 @@ async function loadGameDetails() {
   } catch (error) {
     console.error('Unable to load game details:', error);
 
-    gameDetails.innerHTML = '<p>Unable to load game details. Please try again later.</p>';
+    gameDetails.innerHTML = `
+    <p>
+      We couldn't load this game.
+      Please check your connection or try another game.
+    </p>
+  `;
+  } finally {
+    gameDetails.setAttribute('aria-busy', 'false');
   }
 }
 

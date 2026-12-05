@@ -80,3 +80,9 @@
     padding: 8px 12px;
   }
 }
+
+.pagination-info {
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}

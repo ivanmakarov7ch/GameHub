@@ -36,7 +36,12 @@ app.innerHTML = `
           Discover something new to play.
         </p>
 
-        <div class="game-grid" id="featured-games">
+        <div
+          class="game-grid"
+          id="featured-games"
+          aria-live="polite"
+          aria-busy="true"
+        >
           <p>Loading games...</p>
         </div>
       </section>
@@ -48,7 +53,12 @@ app.innerHTML = `
           Explore some of the highest-rated games on RAWG.
         </p>
 
-        <div class="game-grid" id="top-games">
+        <div
+          class="game-grid"
+          id="top-games"
+          aria-live="polite"
+          aria-busy="true"
+        >
           <p>Loading top games...</p>
         </div>
 
@@ -60,7 +70,6 @@ app.innerHTML = `
       </section>
     </div>
   </main>
-
 
   ${renderFooter()}
 `;
@@ -81,6 +90,8 @@ async function loadFeaturedGames() {
     console.error('Unable to load featured games:', error);
 
     featuredGames.innerHTML = '<p>We could not load games right now. Please try again later.</p>';
+  } finally {
+    featuredGames.setAttribute('aria-busy', 'false');
   }
 }
 
@@ -102,6 +113,8 @@ async function loadTopGames() {
     console.error('Unable to load top games:', error);
 
     topGames.innerHTML = '<p>We could not load top games right now. Please try again later.</p>';
+  } finally {
+    topGames.setAttribute('aria-busy', 'false');
   }
 }
 

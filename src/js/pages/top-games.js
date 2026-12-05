@@ -25,7 +25,7 @@ app.innerHTML = `
 
         <div id="top-100-count"></div>
 
-        <div class="game-grid" id="top-100-games">
+        <div class="game-grid" id="top-100-games" aria-live="polite" aria-busy="true">
           <p>Loading top 100 games...</p>
         </div>
       </section>
@@ -55,6 +55,8 @@ async function loadTop100Games() {
 
     gamesContainer.innerHTML =
       '<p>We could not load the top 100 games. Please try again later.</p>';
+  } finally {
+    gamesContainer.setAttribute('aria-busy', 'false');
   }
 }
 

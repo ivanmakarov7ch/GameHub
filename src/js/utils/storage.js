@@ -1,9 +1,17 @@
 const LIBRARY_KEY = 'gamehub-library';
+const VALID_STATUSES = ['Planned', 'Playing', 'Completed'];
 
 export function getLibrary() {
   try {
     const library = localStorage.getItem(LIBRARY_KEY);
-    return library ? JSON.parse(library) : [];
+
+    if (!library) {
+      return [];
+    }
+
+    const parsedLibrary = JSON.parse(library);
+
+    return Array.isArray(parsedLibrary) ? parsedLibrary : [];
   } catch (error) {
     console.error('Unable to load library:', error);
     return [];
@@ -13,12 +21,18 @@ export function getLibrary() {
 export function saveLibrary(library) {
   try {
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+    return true;
   } catch (error) {
     console.error('Unable to save library:', error);
+    return false;
   }
 }
 
 export function addGameToLibrary(game, status = 'Planned') {
+  if (!game || game.id === undefined || game.id === null) {
+    throw new Error('A valid game is required.');
+  }
+
   const library = getLibrary();
 
   const savedGame = {
@@ -57,6 +71,10 @@ export function removeGameFromLibrary(gameId) {
 }
 
 export function updateGameStatus(gameId, status) {
+  if (!VALID_STATUSES.includes(status)) {
+    throw new Error('Invalid game status.');
+  }
+
   const library = getLibrary();
 
   const game = library.find((item) => String(item.id) === String(gameId));
@@ -76,7 +94,14 @@ const WISHLIST_KEY = 'gamehub-wishlist';
 export function getWishlist() {
   try {
     const wishlist = localStorage.getItem(WISHLIST_KEY);
-    return wishlist ? JSON.parse(wishlist) : [];
+
+    if (!wishlist) {
+      return [];
+    }
+
+    const parsedWishlist = JSON.parse(wishlist);
+
+    return Array.isArray(parsedWishlist) ? parsedWishlist : [];
   } catch (error) {
     console.error('Unable to load wishlist:', error);
     return [];
@@ -86,12 +111,18 @@ export function getWishlist() {
 export function saveWishlist(wishlist) {
   try {
     localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+    return true;
   } catch (error) {
     console.error('Unable to save wishlist:', error);
+    return false;
   }
 }
 
 export function addGameToWishlist(game) {
+  if (!game || game.id === undefined || game.id === null) {
+    throw new Error('A valid game is required.');
+  }
+
   const wishlist = getWishlist();
 
   const alreadyExists = wishlist.some((item) => String(item.id) === String(game.id));

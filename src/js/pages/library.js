@@ -6,6 +6,7 @@ import '../../css/pages/library.css';
 
 import { renderHeader } from '../components/Header.js';
 import { renderFooter } from '../components/Footer.js';
+import { renderGameCard } from '../components/GameCard.js';
 
 import {
   getLibrary,
@@ -14,8 +15,6 @@ import {
   getWishlist,
   removeGameFromWishlist,
 } from '../utils/storage.js';
-
-import { renderGameCard } from '../components/GameCard.js';
 
 const app = document.querySelector('#app');
 
@@ -31,21 +30,31 @@ app.innerHTML = `
           Organize and manage your personal game collection.
         </p>
 
-        <div class="game-grid" id="library-games">
-  <p>Your saved games will appear here.</p>
-</div>
+        <div
+          class="game-grid"
+          id="library-games"
+          aria-live="polite"
+          aria-busy="false"
+        >
+          <p>Your saved games will appear here.</p>
+        </div>
 
-<section class="wishlist-section">
-  <h2 class="section-title">My Wishlist</h2>
+        <section class="wishlist-section">
+          <h2 class="section-title">My Wishlist</h2>
 
-  <p class="section-description">
-    Keep track of games you want to play in the future.
-  </p>
+          <p class="section-description">
+            Keep track of games you want to play in the future.
+          </p>
 
-  <div class="game-grid" id="wishlist-games">
-    <p>Your wishlist is empty.</p>
-  </div>
-</section>
+          <div
+            class="game-grid"
+            id="wishlist-games"
+            aria-live="polite"
+            aria-busy="false"
+          >
+            <p>Your wishlist is empty.</p>
+          </div>
+        </section>
       </section>
     </div>
   </main>
@@ -63,30 +72,38 @@ function renderLibrary() {
   }
 
   libraryGames.innerHTML = games
-    .map(
-      (game) => `
+    .map((game) => {
+      const status = ['Planned', 'Playing', 'Completed'].includes(game.status)
+        ? game.status
+        : 'Planned';
+
+      return `
         <div class="library-game">
           ${renderGameCard(game)}
 
           <div class="library-game-controls">
             <label for="status-${game.id}">Status:</label>
 
-            <select id="status-${game.id}" class="library-status status-${game.status.toLowerCase()}">
-              <option value="Playing" ${game.status === 'Playing' ? 'selected' : ''}>Playing</option>
-              <option value="Completed" ${game.status === 'Completed' ? 'selected' : ''}>Completed</option>
-              <option value="Planned" ${game.status === 'Planned' ? 'selected' : ''}>Planned</option>
+            <select
+              id="status-${game.id}"
+              class="library-status status-${status.toLowerCase()}"
+            >
+              <option value="Playing" ${status === 'Playing' ? 'selected' : ''}>Playing</option>
+              <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option value="Planned" ${status === 'Planned' ? 'selected' : ''}>Planned</option>
             </select>
 
             <button
               class="btn btn-secondary remove-game"
               data-game-id="${game.id}"
+              type="button"
             >
               Remove
             </button>
           </div>
         </div>
-      `,
-    )
+      `;
+    })
     .join('');
 }
 
@@ -109,6 +126,7 @@ function renderWishlist() {
             <button
               class="btn btn-secondary remove-wishlist"
               data-game-id="${game.id}"
+              type="button"
             >
               Remove from Wishlist
             </button>

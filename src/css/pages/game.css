@@ -99,3 +99,9 @@
 .game-details-genres {
   margin-bottom: 1.5rem;
 }
+
+/* Game Action Buttons */
+
+.game-details-info .btn {
+  margin: 0 0.5rem 0.75rem 0;
+}

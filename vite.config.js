@@ -13,6 +13,7 @@ export default defineConfig({
         game: resolve(__dirname, 'game.html'),
         deals: resolve(__dirname, 'deals.html'),
         library: resolve(__dirname, 'library.html'),
+        'top-games': resolve(__dirname, 'top-games.html'),
       },
     },
   },

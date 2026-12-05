@@ -1,16 +1,33 @@
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => {
+    const entities = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+
+    return entities[character];
+  });
+}
+
 export function renderSearchBar({ placeholder = 'Search games...', inputId = 'game-search' } = {}) {
+  const safePlaceholder = escapeHTML(placeholder);
+  const safeInputId = escapeHTML(inputId);
+
   return `
-    <form class="search-form" role="search">
-      <label class="visually-hidden" for="${inputId}">
+    <form class="search-form" role="search" aria-label="Search games">
+      <label class="visually-hidden" for="${safeInputId}">
         Search games
       </label>
 
       <input
         type="search"
-        id="${inputId}"
+        id="${safeInputId}"
         class="form-input search-input"
         name="search"
-        placeholder="${placeholder}"
+        placeholder="${safePlaceholder}"
         autocomplete="off"
       />
 

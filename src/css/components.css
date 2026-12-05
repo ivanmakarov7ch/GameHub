@@ -121,6 +121,7 @@
 /* Game Cards */
 
 .game-card {
+  position: relative;
   height: 100%;
 }
 
@@ -246,4 +247,19 @@
   font-size: 1rem;
   font-weight: 700;
   box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+}
+
+/* Disabled Buttons */
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-input:disabled,
+.form-select:disabled,
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
