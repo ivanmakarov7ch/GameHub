@@ -27,7 +27,7 @@ app.innerHTML = `
         <section class="deals-category">
   <h2 class="deals-category-title">PC Game Deals</h2>
 
-  <div class="deals-grid" id="giveaways-results" aria-live="polite" aria-busy="true">
+  <div class="deals-grid" id="deals-results" aria-live="polite" aria-busy="true">
     <p>Loading game deals...</p>
   </div>
 </section>
